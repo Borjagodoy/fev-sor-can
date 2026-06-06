@@ -27,13 +27,16 @@ const videoSrc = '/videos/candlelight-bg.mp4';
         tabindex="-1"></video>
     </div>
 
-    <!-- Capa de marca Fever: Prince + Coral sobre Black Fever -->
+    <!-- Capa de marca Fever -->
     <div class="absolute inset-0 -z-10">
-      <div class="absolute inset-0 bg-gradient-to-br from-prince/70 via-black-fever/80 to-black-fever/95"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(18,34,46,0.9)_80%)]"></div>
-      <div class="absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-prince/40 blur-[130px]"></div>
-      <div class="absolute -right-40 bottom-1/4 h-96 w-96 rounded-full bg-coral/30 blur-[130px]"></div>
-      <div class="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-sand/20 blur-[120px]"></div>
+      <!-- Base de oscurecido uniforme (Black Fever): look consistente en cualquier fotograma -->
+      <div class="absolute inset-0 bg-black-fever/45"></div>
+      <!-- Tinte de color de la paleta -->
+      <div class="absolute inset-0 bg-gradient-to-br from-prince/25 via-transparent to-coral/20"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_35%,_rgba(18,34,46,0.55)_92%)]"></div>
+      <div class="absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-prince/25 blur-[130px]"></div>
+      <div class="absolute -right-40 bottom-1/4 h-96 w-96 rounded-full bg-coral/20 blur-[130px]"></div>
+      <div class="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-sky/15 blur-[120px]"></div>
     </div>
 
     <section class="flex w-full max-w-3xl flex-col items-center text-center">
