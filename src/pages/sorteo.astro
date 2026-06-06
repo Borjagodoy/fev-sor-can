@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import qrImage from '../assets/images/qr.png';
+import feverLogo from '../assets/images/fever-logo-white.png';
+import candlelightLogo from '../assets/images/fever-candlelight-2.png';
+
+const subtitle = 'Sorteo de entradas';
+const cta = 'Escanea el QR para participar';
+
+const videoSrc = '/videos/candlelight-bg.mp4';
+---
+
+<Layout title={`Sorteo Candlelight · Commit Conf`}>
+  <main class="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-5 py-6 sm:px-8">
+    <!-- Vídeo de fondo a pantalla completa -->
+    <div class="absolute inset-0 -z-20 overflow-hidden bg-black-fever">
+      <video
+        class="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 object-cover"
+        src={videoSrc}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+        tabindex="-1"></video>
+    </div>
+
+    <!-- Capa de marca Fever: Prince + Coral sobre Black Fever -->
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-prince/70 via-black-fever/80 to-black-fever/95"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(18,34,46,0.9)_80%)]"></div>
+      <div class="absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-prince/40 blur-[130px]"></div>
+      <div class="absolute -right-40 bottom-1/4 h-96 w-96 rounded-full bg-coral/30 blur-[130px]"></div>
+      <div class="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-sand/20 blur-[120px]"></div>
+    </div>
+
+    <section class="flex w-full max-w-3xl flex-col items-center text-center">
+      <!-- Logo oficial Candlelight (en blanco sobre el vídeo) -->
+      <Image
+        src={candlelightLogo}
+        alt="Fever presents Candlelight"
+        class="w-56 max-w-[70vw] brightness-0 invert drop-shadow-[0_4px_30px_rgba(249,177,50,0.35)] sm:w-64 lg:w-80"
+        loading="eager"
+        fetchpriority="high"
+      />
+
+      <span
+        class="mt-5 inline-flex items-center gap-2 rounded-full border border-coral/40 bg-coral/15 px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-coral backdrop-blur-md"
+      >
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-coral"></span>
+        Sorteo exclusivo
+      </span>
+
+      <!-- Título grande -->
+      <h1
+        class="mt-3 flex flex-col items-center gap-0.5 font-black uppercase leading-[0.9] tracking-tight drop-shadow-[0_4px_30px_rgba(0,0,0,0.55)]"
+      >
+        <span class="text-2xl text-white sm:text-3xl lg:text-4xl">Sorteo de</span>
+        <span class="text-4xl text-sand sm:text-5xl lg:text-6xl">3 entradas dobles</span>
+      </h1>
+
+      <!-- QR -->
+      <div class="group relative mt-6">
+        <div
+          class="absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-prince/50 to-coral/50 blur-2xl transition duration-500 group-hover:from-prince/70 group-hover:to-coral/70"
+        >
+        </div>
+        <div
+          class="relative rounded-[1.5rem] border-2 border-prince/30 bg-white p-4 shadow-2xl shadow-prince/30 transition duration-500 group-hover:scale-[1.03]"
+        >
+          <Image
+            src={qrImage}
+            alt="Código QR para participar en el sorteo Candlelight"
+            class="h-40 w-40 sm:h-48 sm:w-48"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <p
+        class="mt-5 bg-gradient-to-r from-white to-light-gray bg-clip-text text-lg font-bold text-transparent sm:text-xl"
+      >
+        {cta}
+      </p>
+      <p class="mt-2 max-w-sm text-xs leading-relaxed text-cool-gray sm:text-sm">
+        Apunta con la cámara de tu móvil al código y entra en el sorteo de
+        3 entradas dobles para vivir un concierto Candlelight a la luz de las velas.
+      </p>
+
+      <!-- Footer con logo Fever -->
+      <div class="mt-7 flex flex-col items-center gap-2">
+        <div class="flex items-center gap-3 text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-cool-gray">
+          <span class="h-px w-8 bg-gradient-to-r from-transparent to-prince/60"></span>
+          Presentado por
+          <span class="h-px w-8 bg-gradient-to-l from-transparent to-coral/60"></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <Image src={feverLogo} alt="Fever" class="h-5 w-auto" loading="eager" />
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">× Commit Conf</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

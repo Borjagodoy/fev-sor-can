@@ -1,0 +1,18 @@
+{
+  "title": "Candlelight: Commit Conf",
+  "subtitle": "Sorteo de entradas Candlelight para la Commit Conf",
+  "background": {
+    "originalPath": "images/candlelight-bg.png",
+    "assetPath": "src/assets/images/candlelight-bg.png",
+    "fileName": "candlelight-bg.png"
+  },
+  "qr": {
+    "originalPath": "images/qr.png",
+    "assetPath": "src/assets/images/qr.png",
+    "fileName": "qr.png",
+    "note": "Movido a src/assets/images para cumplir con astro:assets (skill astro-architecture)."
+  },
+  "cta": "Escanea el QR para participar en el sorteo",
+  "theme": "dark-premium-fever",
+  "outputPage": "src/pages/sorteo.astro"
+}
